@@ -235,7 +235,6 @@ export function HorizontalGallery({ onEnquireDesign }: HorizontalGalleryProps) {
                   <button
                     type="button"
                     onClick={() => setLightboxIndex(idx)}
-                    data-cursor="view"
                     aria-label={`Inspect ${item.title} in fullscreen`}
                     className="relative h-[44svh] sm:h-[46svh] lg:h-auto lg:flex-1 w-full overflow-hidden rounded-[4px] bg-[#0E0C0A] border border-[#E6C98B]/20 cursor-pointer text-left"
                   >

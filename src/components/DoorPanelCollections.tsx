@@ -80,7 +80,6 @@ export function DoorPanelCollections({
               <article
                 key={category.id}
                 onMouseEnter={() => setHoveredId(category.id)}
-                data-cursor="explore"
                 style={{
                   flexGrow: isExpanded ? 3.8 : 0.75,
                   flexBasis: 0,

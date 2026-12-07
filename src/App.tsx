@@ -7,7 +7,6 @@ import { ArchWholesaleBanner } from './components/ArchWholesaleBanner';
 import { BigNumbersBand } from './components/BigNumbersBand';
 import { CategoryDetailPage } from './components/CategoryDetailPage';
 import { ContactSection } from './components/ContactSection';
-import { CustomCursor } from './components/CustomCursor';
 import { DoorConfigurator } from './components/DoorConfigurator';
 import { DoorOpeningCtaBanner } from './components/DoorOpeningCtaBanner';
 import { DoorPanelCollections } from './components/DoorPanelCollections';
@@ -347,7 +346,6 @@ export function App() {
 
       <ScrollProgress routeKey={currentPath} />
       {currentPath === '/' && <SectionIndicator visible={heroIntroDone} />}
-      <CustomCursor />
 
       <AnnouncementBar
         visible={showAnnouncement}

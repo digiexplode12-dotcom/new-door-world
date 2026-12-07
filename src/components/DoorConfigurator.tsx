@@ -67,7 +67,6 @@ export function DoorConfigurator() {
           {/* LEFT: Live Preview Frame (55svh max on mobile, 3:4 on desktop) */}
           <div className="lg:col-span-6">
             <div
-              data-cursor="view"
               className="relative h-[52svh] max-h-[55svh] lg:h-auto lg:aspect-[3/4] lg:max-h-[680px] w-full overflow-hidden rounded-[4px] bg-[#0E0C0A] border border-[#E6C98B]/30"
             >
               <AnimatePresence mode="wait">

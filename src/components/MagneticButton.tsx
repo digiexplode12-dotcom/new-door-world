@@ -85,7 +85,6 @@ export function MagneticButton({
           rel={rel}
           aria-label={ariaLabel}
           onClick={onClick}
-          data-cursor="grow"
           className={`btn-shine-target group relative overflow-hidden ${className}`}
         >
           {shineOverlay}
@@ -96,7 +95,6 @@ export function MagneticButton({
           type={type}
           aria-label={ariaLabel}
           onClick={onClick}
-          data-cursor="grow"
           className={`btn-shine-target group relative overflow-hidden ${className}`}
         >
           {shineOverlay}
