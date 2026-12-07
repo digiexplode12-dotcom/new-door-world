@@ -1,0 +1,473 @@
+@import "tailwindcss";
+
+:root {
+  --dw-ink: #0E0C0A;
+  --dw-espresso: #1C1511;
+  --dw-teak: #B8733B;
+  --dw-gold: #E6C98B;
+  --dw-ivory: #FBF8F3;
+  --dw-sand: #F1E8DA;
+  --dw-emerald: #0F3B33;
+  --dw-emerald-light: #1B5C4F;
+  --dw-muted: #8A7F73;
+
+  /* Strict Editorial Type Scale Tokens */
+  --text-hero: clamp(2.5rem, 6vw, 5.5rem);
+  --text-h2: clamp(2rem, 4.2vw, 3.75rem);
+  --text-h3: clamp(1.25rem, 2vw, 1.75rem);
+  --text-statement: clamp(1.5rem, 2.6vw, 2.5rem);
+  --text-body: clamp(1rem, 0.96rem + 0.15vw, 1.0625rem);
+  --text-eyebrow: 0.72rem;
+  --text-stat: clamp(3rem, 6vw, 5.5rem);
+  --text-marquee: clamp(1.5rem, 3.2vw, 3rem);
+  --text-footer-wordmark: clamp(3rem, 11vw, 10rem);
+  --text-section-num: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-ink: #0E0C0A;
+  --color-espresso: #1C1511;
+  --color-teak: #B8733B;
+  --color-champagne: #E6C98B;
+  --color-ivory: #FBF8F3;
+  --color-sand: #F1E8DA;
+  --color-emerald-deep: #0F3B33;
+  --color-emerald-light: #1B5C4F;
+  --color-muted: #8A7F73;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--dw-ink);
+    background-color: var(--dw-ink);
+    overflow-x: clip;
+    scrollbar-width: none;          /* Firefox */
+    -ms-overflow-style: none;       /* old Edge/IE */
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--dw-ink);
+    color: var(--dw-ink);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  *::-webkit-scrollbar {
+    display: none;                  /* Chrome, Safari, Edge */
+    width: 0;
+    height: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-serif);
+  }
+
+  :focus-visible {
+    outline: 2px solid #E6C98B;
+    outline-offset: 3px;
+  }
+}
+
+/* Global Type Scale Classes */
+.type-hero {
+  font-family: var(--font-serif);
+  font-size: var(--text-hero);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.type-h2 {
+  font-family: var(--font-serif);
+  font-size: var(--text-h2);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.type-h3 {
+  font-family: var(--font-serif);
+  font-size: var(--text-h3);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.type-statement {
+  font-family: var(--font-serif);
+  font-size: var(--text-statement);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  max-width: min(100%, 30ch);
+}
+
+.type-body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.7;
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+
+.type-eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--text-eyebrow);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  line-height: 1.3;
+}
+
+.type-stat {
+  font-family: var(--font-serif);
+  font-size: var(--text-stat);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.type-marquee {
+  font-family: var(--font-serif);
+  font-size: var(--text-marquee);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.type-footer-wordmark {
+  font-family: var(--font-serif);
+  font-size: var(--text-footer-wordmark);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+
+.type-section-num {
+  font-family: var(--font-serif);
+  font-size: var(--text-section-num);
+  line-height: 1;
+}
+
+/* Warm architectural color grade + subtle film-grain overlay for all photography */
+.editorial-photo {
+  filter: contrast(1.04) saturate(1.06) sepia(0.06);
+}
+
+.film-grain-overlay {
+  background-image: radial-gradient(rgba(251, 248, 243, 0.25) 0.6px, transparent 0.6px),
+    radial-gradient(rgba(14, 12, 10, 0.35) 0.6px, transparent 0.6px);
+  background-size: 4px 4px;
+  background-position: 0 0, 2px 2px;
+  opacity: 0.032;
+  pointer-events: none;
+}
+
+/* Outlined typography */
+.text-stroke-gold {
+  -webkit-text-stroke: 1px rgba(230, 201, 139, 0.45);
+  color: transparent;
+}
+
+.text-stroke-teak {
+  -webkit-text-stroke: 1px rgba(184, 115, 59, 0.38);
+  color: transparent;
+}
+
+.text-stroke-ivory {
+  -webkit-text-stroke: 1px rgba(251, 248, 243, 0.8);
+  color: transparent;
+}
+
+/* Subtle wood-grain hairline pattern for door panels */
+.wood-leaf-texture {
+  background-color: #1C1511;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(230, 201, 139, 0.04) 0px,
+      rgba(230, 201, 139, 0.04) 1px,
+      transparent 1px,
+      transparent 14px
+    ),
+    linear-gradient(160deg, #2A1D16 0%, #1C1511 48%, #0E0C0A 100%);
+}
+
+/* Hide native scrollbars for mobile horizontal carousels */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Mobile-only Typography Overrides (max-width: 767px) — Desktop stays untouched */
+@media (max-width: 767px) {
+  :root {
+    --text-hero: clamp(2.05rem, 9.5vw, 2.6rem);
+    --text-h2: clamp(1.65rem, 6.2vw, 2.1rem);
+    --text-h3: clamp(1.125rem, 4.4vw, 1.35rem);
+    --text-statement: clamp(1.18rem, 4.8vw, 1.45rem);
+    --text-body: 0.96875rem;
+    --text-stat: clamp(2.15rem, 8.5vw, 2.9rem);
+    --text-marquee: clamp(1.05rem, 4.2vw, 1.4rem);
+    --text-footer-wordmark: clamp(1.85rem, 12.2vw, 3.1rem);
+    --text-section-num: clamp(2rem, 8vw, 2.5rem);
+  }
+}
+
+/* Mobile & Tablet Navigation Clearance & Solid Navbar (<= 1023px) — Desktop stays untouched */
+@media (max-width: 1023px) {
+  html {
+    scroll-padding-top: 76px;
+    background-color: #0E0C0A;
+  }
+
+  body {
+    background-color: #0E0C0A;
+  }
+
+  nav.site-nav {
+    position: fixed;
+    top: var(--announce-h, 0px);
+    left: 0;
+    right: 0;
+    height: 60px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    background-color: transparent;
+    transition: background-color 0.25s ease, transform 0.3s ease, box-shadow 0.25s ease;
+  }
+
+  nav.site-nav.is-scrolled {
+    background-color: #0E0C0A !important;
+    border-bottom: 1px solid rgba(230, 201, 139, 0.18);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  nav.site-nav.is-hidden {
+    transform: translateY(-100%);
+  }
+}
+
+/* Brand Logo Lockup & Subtle One-Time Stroke Draw Animation */
+.dw-logo-wordmark {
+  font-size: 1.05rem;
+  letter-spacing: 0.18em;
+  line-height: 1.05;
+}
+
+.dw-logo-tagline {
+  font-size: 0.5rem;
+  letter-spacing: 0.32em;
+  line-height: 1.2;
+  margin-top: 3px;
+}
+
+@media (max-width: 399px) {
+  .dw-logo-tagline {
+    display: none !important;
+  }
+  .dw-logo-wordmark {
+    font-size: 0.95rem;
+  }
+}
+
+@keyframes dw-logo-stroke-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.dw-logo-draw path {
+  stroke-dasharray: 140;
+  stroke-dashoffset: 140;
+  animation: dw-logo-stroke-draw 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.dw-logo-draw .dw-draw-inner {
+  animation-delay: 0.12s;
+}
+
+.dw-logo-draw .dw-draw-seam,
+.dw-logo-draw .dw-draw-handles {
+  animation-delay: 0.22s;
+}
+
+/* Showroom Door Opening Banner Pure CSS Transitions */
+.showroom-doors {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  overflow: hidden;
+}
+
+.showroom-door-left,
+.showroom-door-right {
+  width: 50%;
+  height: 100%;
+  transform: translateX(0);
+  transition: transform 1.1s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+}
+
+.showroom-cta.is-open .showroom-door-left {
+  transform: translateX(-101%);
+}
+
+.showroom-cta.is-open .showroom-door-right {
+  transform: translateX(101%);
+}
+
+.showroom-doors.is-removed {
+  display: none;
+  pointer-events: none;
+}
+
+/* Link Roll hover micro-interaction (desktop hover devices only) */
+.link-roll {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.15;
+}
+
+.link-roll-inner {
+  display: inline-block;
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.link-roll-clone {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  display: inline-block;
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .link-roll-inner,
+  .link-roll:hover .link-roll-inner {
+    transform: translateY(-100%);
+  }
+
+  .group:hover .link-roll-clone,
+  .link-roll:hover .link-roll-clone {
+    transform: translateY(-100%);
+  }
+
+  .btn-shine-target:hover .btn-shine-bar {
+    animation: shine-sweep 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+/* Magnetic button & pill shimmer sweep */
+@keyframes shine-sweep {
+  0% {
+    transform: translateX(-150%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(250%) skewX(-20deg);
+  }
+}
+
+@keyframes subtle-shimmer {
+  0%, 100% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  45%, 55% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+.animate-pill-shimmer {
+  animation: subtle-shimmer 4.5s ease-in-out infinite;
+}
+
+/* Circular SVG badge slow spin */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-badge-spin {
+  animation: slow-spin 20s linear infinite;
+}
+
+/* Single 1.4s gold metallic sweep on "Built to Last." after entering, then static */
+@keyframes gold-sweep-once {
+  0% {
+    background-position: 120% 50%;
+  }
+  100% {
+    background-position: -30% 50%;
+  }
+}
+
+.hero-gold-shimmer-once {
+  background-image: linear-gradient(
+    110deg,
+    #E6C98B 0%,
+    #E6C98B 36%,
+    #FFF6DC 50%,
+    #E6C98B 64%,
+    #E6C98B 100%
+  );
+  background-size: 260% 100%;
+  background-position: 120% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gold-sweep-once 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link-roll-inner,
+  .link-roll-clone {
+    transition: none;
+  }
+  .group:hover .link-roll-inner,
+  .link-roll:hover .link-roll-inner,
+  .group:hover .link-roll-clone,
+  .link-roll:hover .link-roll-clone {
+    transform: none;
+  }
+  .btn-shine-target:hover .btn-shine-bar,
+  .animate-pill-shimmer,
+  .animate-badge-spin,
+  .hero-gold-shimmer-once {
+    animation: none;
+  }
+  .hero-gold-shimmer-once {
+    color: #E6C98B;
+    background-image: none;
+  }
+  .dw-logo-draw path {
+    animation: none;
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+  }
+  .showroom-door-left,
+  .showroom-door-right {
+    transition: none;
+  }
+}
