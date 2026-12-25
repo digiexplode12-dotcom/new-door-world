@@ -50,12 +50,12 @@ export const MEDIA_ASSET_MAPPING: MediaAssetRecord[] = [
   {
     id: 'vid-cnc-carving',
     section: 'Gallery · Manufacturing Videos / Veneer & Teakwood',
-    label: 'CNC Carving & Wooden Door Assembly Process',
-    currentSrc: '',
-    posterSrc: '/src/assets/images/door_designer_carved_1795423050335.jpg',
-    recommendedClientPath: '/videos/cnc-carving-assembly.mp4',
-    status: 'awaiting_client_upload',
-    notes: 'Compressed MP4 showing CNC wood routing, 50mm teakwood framing, and flush pressing.',
+    label: 'CNC Precision Carving & Door Panel Grooving (0:29)',
+    currentSrc: '/videos/cnc-door-carving.mp4',
+    posterSrc: '/images/gallery/cnc-door-carving-thumb.jpg',
+    recommendedClientPath: '/videos/cnc-door-carving.mp4',
+    status: 'verified',
+    notes: 'Uploaded to Cloudflare R2 (videos/cnc-door-carving.mp4) and integrated in Manufacturing Videos.',
   },
   {
     id: 'vid-pu-paint-finish',

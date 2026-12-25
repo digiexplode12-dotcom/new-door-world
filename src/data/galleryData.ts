@@ -34,6 +34,7 @@ export interface GalleryVideoEntry {
   videoSrc?: string;
   highlights: string[];
   recommendedPath: string;
+  aspectRatio?: '16:9' | '9:16';
 }
 
 export const GALLERY_TABS: GalleryTabMeta[] = [
@@ -139,19 +140,20 @@ export const GALLERY_VIDEOS: GalleryVideoEntry[] = [
   },
   {
     id: 'vid-cnc-carving-assembly',
-    eyebrow: 'Process 01 · Solid Wood & Veneer',
-    title: 'CNC Carving & Wooden Door Assembly Process',
-    durationLabel: 'CNC & Assembly',
+    eyebrow: 'CNC & Assembly · 0:29',
+    title: 'CNC Precision Carving & Door Panel Grooving',
+    durationLabel: 'CNC & Assembly · 0:29',
     description:
-      'Precision CNC carving tools shaping architectural relief doors, 50mm teakwood frames, and radial sunburst veneer panels.',
-    poster: '/src/assets/images/door_designer_carved_1795423050335.jpg',
-    posterAlt: 'CNC carved architectural timber door relief preview',
+      'Experience our advanced CNC machinery creating precise grooves and intricate designer patterns on door panels.',
+    poster: '/images/gallery/cnc-door-carving-thumb.jpg',
+    posterAlt: 'CNC precision carving grooves on a wooden door panel at DoorsWorld manufacturing facility',
+    aspectRatio: '9:16',
     highlights: [
       'CNC depth profiling & geometric fluting',
       '50mm teakwood frame lock-rail joinery',
       'Hand sanding before finish application',
     ],
-    recommendedPath: '/videos/cnc-carving-assembly.mp4',
+    recommendedPath: '/videos/cnc-door-carving.mp4',
   },
   {
     id: 'vid-pu-spray-booth',

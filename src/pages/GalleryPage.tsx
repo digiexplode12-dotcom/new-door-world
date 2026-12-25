@@ -112,10 +112,36 @@ export function GalleryPage({
     [dynamicVideos]
   );
 
-  const allManufacturingVideos = useMemo(
-    () => [...dynamicVideos.filter((v) => !v.eyebrow.includes('Mohali Master Gallery')), ...GALLERY_VIDEOS],
-    [dynamicVideos]
-  );
+  const allManufacturingVideos = useMemo(() => {
+    const uploadedMfg = uploadedLibrary.filter(
+      (item) => item.mediaType === 'video' && item.category === 'manufacturing-videos'
+    );
+    const consumedIds = new Set<string>();
+
+    const mergedStatic = GALLERY_VIDEOS.map((slot) => {
+      const slotTitle = slot.title.toLowerCase();
+      const matched = uploadedMfg.find((u) => {
+        const uTitle = u.title.toLowerCase();
+        return (
+          uTitle === slotTitle ||
+          (slot.id === 'vid-cnc-carving-assembly' &&
+            (uTitle.includes('cnc') || u.key.toLowerCase().includes('cnc')))
+        );
+      });
+      if (!matched) return slot;
+      consumedIds.add(matched.id);
+      return {
+        ...slot,
+        videoSrc: matched.url,
+        recommendedPath: matched.key,
+      };
+    });
+
+    const extraUploaded = dynamicVideos.filter(
+      (v) => !v.eyebrow.includes('Mohali Master Gallery') && !consumedIds.has(v.id)
+    );
+    return [...extraUploaded, ...mergedStatic];
+  }, [dynamicVideos, uploadedLibrary]);
 
   useEffect(() => {
     if (lightboxIdx === null || tabImages.length === 0) return;
@@ -313,6 +339,7 @@ export function GalleryPage({
                     videoSrc={vid.videoSrc}
                     highlights={vid.highlights}
                     recommendedPathNote={vid.recommendedPath}
+                    aspectRatio={vid.aspectRatio}
                   />
                 ))}
               </div>
