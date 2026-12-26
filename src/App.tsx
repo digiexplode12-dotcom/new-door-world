@@ -155,13 +155,27 @@ export function App() {
 
   useEffect(() => {
     const meta = ROUTE_META[currentPath];
+    const canonicalUrl = `https://www.doorsworld.org${currentPath === '/' ? '/' : currentPath}`;
+    const robotsDirective = currentPath === '/admin/media' ? 'noindex, nofollow' : 'index, follow';
+
     document.title = meta.title;
-    const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', meta.description);
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', meta.title);
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', meta.description);
+
+    const setMetaContent = (selector: string, content: string) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute('content', content);
+    };
+
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) canonicalEl.setAttribute('href', canonicalUrl);
+
+    setMetaContent('meta[name="description"]', meta.description);
+    setMetaContent('meta[name="robots"]', robotsDirective);
+    setMetaContent('meta[property="og:url"]', canonicalUrl);
+    setMetaContent('meta[property="og:title"]', meta.title);
+    setMetaContent('meta[property="og:description"]', meta.description);
+    setMetaContent('meta[name="twitter:url"]', canonicalUrl);
+    setMetaContent('meta[name="twitter:title"]', meta.title);
+    setMetaContent('meta[name="twitter:description"]', meta.description);
   }, [currentPath]);
 
   useEffect(() => {
