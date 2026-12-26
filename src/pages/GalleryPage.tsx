@@ -339,7 +339,6 @@ export function GalleryPage({
                     videoSrc={vid.videoSrc}
                     highlights={vid.highlights}
                     recommendedPathNote={vid.recommendedPath}
-                    aspectRatio={vid.aspectRatio}
                   />
                 ))}
               </div>

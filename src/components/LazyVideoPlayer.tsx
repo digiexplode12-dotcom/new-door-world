@@ -22,7 +22,6 @@ interface LazyVideoPlayerProps {
   highlights?: string[];
   compact?: boolean;
   recommendedPathNote?: string;
-  aspectRatio?: '16:9' | '9:16';
 }
 
 export function LazyVideoPlayer({
@@ -36,7 +35,6 @@ export function LazyVideoPlayer({
   highlights,
   compact = false,
   recommendedPathNote,
-  aspectRatio = '16:9',
 }: LazyVideoPlayerProps) {
   const resolvedVideoSrc = videoSrc ? resolveMediaUrl(videoSrc) : undefined;
   const resolvedPoster = resolveMediaUrl(poster);
@@ -181,14 +179,7 @@ export function LazyVideoPlayer({
       className="bg-[#1C1511] border border-[#E6C98B]/25 rounded-[4px] overflow-hidden"
     >
       {/* Responsive Stage with Custom Poster Thumbnail */}
-      <div className="w-full bg-[#0E0C0A]">
-        <div
-          className={`relative bg-[#0E0C0A] overflow-hidden group ${
-            aspectRatio === '9:16'
-              ? 'aspect-[9/16] max-h-[600px] mx-auto'
-              : 'aspect-video w-full'
-          }`}
-        >
+      <div className="relative aspect-video w-full bg-[#0E0C0A] overflow-hidden group">
         {(!hasActivated || !activeVideoSrc) && (
           <>
             <SafeImage
@@ -196,9 +187,7 @@ export function LazyVideoPlayer({
               alt={posterAlt}
               loading="lazy"
               sizes="(max-width: 1024px) 100vw, 65vw"
-              className={`w-full h-full editorial-photo transition-transform duration-700 group-hover:scale-[1.02] ${
-                aspectRatio === '9:16' ? 'object-contain' : 'object-cover'
-              }`}
+              className="w-full h-full object-cover object-center editorial-photo transition-transform duration-700 group-hover:scale-[1.02]"
             />
             <div
               aria-hidden="true"
@@ -232,9 +221,7 @@ export function LazyVideoPlayer({
             }}
             onEnded={() => setIsPlaying(false)}
             onClick={handlePlayToggle}
-            className={`w-full h-full cursor-pointer ${
-              aspectRatio === '9:16' ? 'object-contain' : 'object-cover'
-            }`}
+            className="w-full h-full object-cover object-center cursor-pointer"
           />
         )}
 
@@ -386,7 +373,6 @@ export function LazyVideoPlayer({
             </button>
           </div>
         )}
-        </div>
       </div>
 
       {/* Caption & Process Highlights Below Player */}

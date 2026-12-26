@@ -34,7 +34,6 @@ export interface GalleryVideoEntry {
   videoSrc?: string;
   highlights: string[];
   recommendedPath: string;
-  aspectRatio?: '16:9' | '9:16';
 }
 
 export const GALLERY_TABS: GalleryTabMeta[] = [
@@ -148,7 +147,6 @@ export const GALLERY_VIDEOS: GalleryVideoEntry[] = [
     poster: '/images/gallery/cnc-door-carving-thumb.jpg',
     posterAlt: 'CNC precision carving grooves on a wooden door panel at DoorsWorld manufacturing facility',
     videoSrc: '/videos/cnc-door-carving.mp4',
-    aspectRatio: '9:16',
     highlights: [
       'CNC depth profiling & geometric fluting',
       '50mm teakwood frame lock-rail joinery',
