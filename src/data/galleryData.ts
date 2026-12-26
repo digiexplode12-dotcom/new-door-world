@@ -147,6 +147,7 @@ export const GALLERY_VIDEOS: GalleryVideoEntry[] = [
       'Experience our advanced CNC machinery creating precise grooves and intricate designer patterns on door panels.',
     poster: '/images/gallery/cnc-door-carving-thumb.jpg',
     posterAlt: 'CNC precision carving grooves on a wooden door panel at DoorsWorld manufacturing facility',
+    videoSrc: '/videos/cnc-door-carving.mp4',
     aspectRatio: '9:16',
     highlights: [
       'CNC depth profiling & geometric fluting',
