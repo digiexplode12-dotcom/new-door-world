@@ -48,10 +48,13 @@ export function LazyVideoPlayer({
   const [hasActivated, setHasActivated] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
+  const [volume, setVolume] = useState(0.8);
   const [progress, setProgress] = useState(0);
   const [duration, setDuration] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
   const [storyboardOpen, setStoryboardOpen] = useState(false);
+  const pendingInitialPlayRef = useRef(false);
+  const pendingFallbackPlayRef = useRef(false);
 
   useEffect(() => {
     setActiveVideoSrc(resolvedVideoSrc);
@@ -74,6 +77,27 @@ export function LazyVideoPlayer({
     return () => observer.disconnect();
   }, []);
 
+  // Start playback once <video> mounts on first activation or after R2 -> local fallback
+  useEffect(() => {
+    if (!hasActivated || !isInView || !activeVideoSrc) return;
+    const vid = videoRef.current;
+    if (!vid) return;
+
+    if (pendingInitialPlayRef.current) {
+      pendingInitialPlayRef.current = false;
+      vid.muted = true;
+      vid.volume = volume;
+      setIsMuted(true);
+      void vid.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+    } else if (pendingFallbackPlayRef.current) {
+      pendingFallbackPlayRef.current = false;
+      vid.load();
+      vid.muted = isMuted;
+      vid.volume = isMuted ? 0 : volume;
+      void vid.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+    }
+  }, [hasActivated, isInView, activeVideoSrc, isMuted, volume]);
+
   const handlePlayToggle = () => {
     if (!activeVideoSrc) {
       setStoryboardOpen((prev) => !prev);
@@ -81,15 +105,8 @@ export function LazyVideoPlayer({
     }
 
     if (!hasActivated) {
+      pendingInitialPlayRef.current = true;
       setHasActivated(true);
-      window.requestAnimationFrame(() => {
-        const vid = videoRef.current;
-        if (vid) {
-          vid.muted = true;
-          setIsMuted(true);
-          void vid.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
-        }
-      });
       return;
     }
 
@@ -107,6 +124,23 @@ export function LazyVideoPlayer({
     const vid = videoRef.current;
     if (!vid) return;
     const nextMuted = !vid.muted;
+    if (!nextMuted && volume === 0) {
+      setVolume(0.8);
+      vid.volume = 0.8;
+    } else {
+      vid.volume = volume;
+    }
+    vid.muted = nextMuted;
+    setIsMuted(nextMuted);
+  };
+
+  const handleVolumeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const vid = videoRef.current;
+    const nextVol = Number(e.target.value);
+    setVolume(nextVol);
+    if (!vid) return;
+    vid.volume = nextVol;
+    const nextMuted = nextVol === 0;
     vid.muted = nextMuted;
     setIsMuted(nextMuted);
   };
@@ -183,6 +217,7 @@ export function LazyVideoPlayer({
             preload="none"
             onError={() => {
               if (videoSrc && activeVideoSrc !== videoSrc) {
+                pendingFallbackPlayRef.current = true;
                 setActiveVideoSrc(videoSrc);
               }
             }}
@@ -316,18 +351,30 @@ export function LazyVideoPlayer({
               className="flex-1 accent-[#E6C98B] cursor-pointer"
             />
 
-            <span className="text-[11px] text-[#F1E8DA] tabular-nums hidden sm:inline">
+            <span className="text-[10px] sm:text-[11px] text-[#F1E8DA] tabular-nums shrink-0">
               {formatTime(currentTime)} / {formatTime(duration)}
             </span>
 
-            <button
-              type="button"
-              onClick={handleMuteToggle}
-              aria-label={isMuted ? 'Unmute video' : 'Mute video'}
-              className="w-9 h-9 rounded-[3px] border border-[#E6C98B]/35 text-[#FBF8F3] hover:border-[#E6C98B] flex items-center justify-center cursor-pointer shrink-0"
-            >
-              {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-            </button>
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={handleMuteToggle}
+                aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+                className="w-9 h-9 rounded-[3px] border border-[#E6C98B]/35 text-[#FBF8F3] hover:border-[#E6C98B] flex items-center justify-center cursor-pointer shrink-0"
+              >
+                {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+              </button>
+              <input
+                type="range"
+                min={0}
+                max={1}
+                step={0.05}
+                value={isMuted ? 0 : volume}
+                onChange={handleVolumeChange}
+                aria-label="Video volume"
+                className="hidden sm:block w-14 accent-[#E6C98B] cursor-pointer"
+              />
+            </div>
 
             <button
               type="button"
